@@ -1,0 +1,42 @@
+<Program> ::= <Def> <DefTail> EOF ;
+<DefTail> ::= <Def> <DefTail> | eps ;
+<Def> ::= <TypeDef> | <FunDef> ;
+
+
+<TypeDef> ::= "type" "[" <TypeHead> "]" ":"
+              <ConsDef> <ConsTail> "." ;
+<TypeHead> ::= IDENT <TypeItems> ;
+<TypeItems> ::= IDENT <TypeItems> | eps ;
+
+<ConsDef> ::= IDENT <TypeExprList> ;
+<ConsTail> ::= "|" <ConsDef> <ConsTail> | eps ;
+
+
+<FunDef> ::= "fun" <FunHead> ":"
+             <Clause> <ClauseTail> "." ;
+<FunHead> ::= "(" IDENT <TypeExprList> ")"
+              "->" <TypeExpr> ;
+
+<Clause> ::= "(" IDENT <PatList> ")" "->" <Expr> ;
+
+<ClauseTail> ::= "|" <Clause> <ClauseTail> | eps ;
+
+
+<TypeExpr> ::= IDENT
+             | "[" IDENT <TypeExprList> "]" ;
+
+<TypeExprList> ::= <TypeExpr> <TypeExprList> | eps ;
+
+
+<Pat> ::= IDENT
+        | "[" IDENT <PatList> "]" ;
+
+<PatList> ::= <Pat> <PatList> | eps ;
+
+
+<Expr> ::= IDENT
+         | INTEGER
+         | "(" IDENT <ExprList> ")"
+         | "[" IDENT <ExprList> "]" ;
+
+<ExprList> ::= <Expr> <ExprList> | eps ;
